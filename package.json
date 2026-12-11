@@ -1,0 +1,61 @@
+{
+  "name": "agy-dsh-pilot",
+  "version": "1.0.0",
+  "description": "Zero-dependency commander bridge and MCP server connecting Antigravity, Claude Code, and Codex to DeepSeek Harness Desktop with live model probing, high+ reasoning alignment, and seamless mid-run quota-failover continuation.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dox0633/agy-dsh-pilot.git"
+  },
+  "homepage": "https://github.com/dox0633/agy-dsh-pilot#readme",
+  "bugs": {
+    "url": "https://github.com/dox0633/agy-dsh-pilot/issues"
+  },
+  "main": "./plugin/lib/index.js",
+  "exports": {
+    ".": "./plugin/lib/index.js",
+    "./mcp": "./src/mcp-server.mjs",
+    "./cli": "./src/cli.mjs",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "agy-dsh-pilot": "./src/cli.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "dsh": ">=0.2.1-rc.0 <0.3.0-0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs",
+    "setup": "node ./src/cli.mjs setup",
+    "remove": "node ./src/cli.mjs setup --remove",
+    "doctor": "node ./src/cli.mjs health",
+    "mcp": "node ./src/mcp-server.mjs"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "mcp",
+    "antigravity",
+    "claude-code",
+    "codex",
+    "multi-agent",
+    "model-failover",
+    "orchestrator"
+  ],
+  "files": [
+    "LICENSE",
+    "README.md",
+    "README.en.md",
+    "cordis.patch.yml",
+    "plugin/",
+    "src/"
+  ]
+}

@@ -1,0 +1,8 @@
+node_modules/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+.agy-dsh-pilot/
+runtime.json
+coverage/
